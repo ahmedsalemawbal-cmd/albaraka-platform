@@ -5,6 +5,7 @@ import { Download, FileImage, FileSpreadsheet, FileText, Paperclip, Trash2, Uplo
 import { useRef, useState } from 'react';
 import { data } from '@/lib/data';
 import type { Row } from '@/resources/types';
+import { openInNewTab } from '@/lib/hooks';
 
 function iconFor(mime: string | null | undefined) {
   if (mime?.startsWith('image/')) return FileImage;
@@ -92,7 +93,7 @@ export function AttachmentsPanel({
   const open = async (row: Row) => {
     try {
       const url = await data().storage.signedUrl('attachments', String(row.storage_path), 300);
-      window.open(url, '_blank', 'noopener');
+      openInNewTab(url);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'تعذر فتح الملف');
     }

@@ -87,9 +87,11 @@ export function Footer() {
           <FLink to="/partners#join">كن شريكًا</FLink>
           <FLink to="/contact">تواصل معنا</FLink>
           {adminUrl ? (
-            <FLink to={adminUrl} external>
-              دخول فريق الجمعية
-            </FLink>
+            <li>
+              <a href={adminUrl} className="text-white/75 transition-colors hover:text-white">
+                دخول فريق الجمعية
+              </a>
+            </li>
           ) : null}
         </FooterLinks>
 

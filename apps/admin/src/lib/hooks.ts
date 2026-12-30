@@ -14,3 +14,14 @@ export function useDocumentTitle(title: string | undefined) {
     if (title) document.title = `${title} · نظام جمعية البركة`;
   }, [title]);
 }
+
+/** يفتح رابطًا في تبويب جديد عبر رابط فعلي (أوثق من window.open داخل الإطارات والمتصفحات المقيّدة) */
+export function openInNewTab(url: string) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}

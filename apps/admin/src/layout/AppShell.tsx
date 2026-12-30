@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useAuth } from '@/auth/AuthContext';
 import { env } from '@/env';
+import { openInNewTab } from '@/lib/hooks';
 import { data } from '@/lib/data';
 import { GlobalSearch } from './GlobalSearch';
 import { NAV, type InboxKey } from './nav';
@@ -200,7 +201,7 @@ export function AppShell() {
                     <UserRound className="size-4" /> ملفي الشخصي
                   </Link>
                 </MenuItem>
-                <MenuItem onSelect={() => window.open(env.siteUrl, '_blank', 'noopener')}>
+                <MenuItem onSelect={() => openInNewTab(env.siteUrl)}>
                   <ExternalLink className="size-4" /> فتح الموقع العام
                 </MenuItem>
                 <MenuSeparator />
