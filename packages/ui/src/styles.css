@@ -1,0 +1,128 @@
+/*
+ * هوية جمعية البركة: أخضر النعمة + برتقالي الحصاد + رملي دافئ
+ * يُستورد هذا الملف بعد @import "tailwindcss" في كل تطبيق.
+ */
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+
+  --color-brand-50: #effaf3;
+  --color-brand-100: #d9f2e2;
+  --color-brand-200: #b5e3c7;
+  --color-brand-300: #84cca3;
+  --color-brand-400: #4fae7c;
+  --color-brand-500: #2b905f;
+  --color-brand-600: #1b7a48;
+  --color-brand-700: #105c33;
+  --color-brand-800: #0d4a2a;
+  --color-brand-900: #0a3c22;
+  --color-brand-950: #052112;
+
+  --color-accent-50: #fff8ed;
+  --color-accent-100: #feefd3;
+  --color-accent-200: #fcdba6;
+  --color-accent-300: #f8c06e;
+  --color-accent-400: #f2a743;
+  --color-accent-500: #e8932f;
+  --color-accent-600: #cc7419;
+  --color-accent-700: #a85816;
+  --color-accent-800: #874519;
+  --color-accent-900: #6e3a18;
+
+  --color-sand-50: #fdfbf6;
+  --color-sand-100: #f8f4ea;
+  --color-sand-200: #f0e9d8;
+  --color-sand-300: #e6dcc3;
+  --color-sand-400: #d3c39f;
+  --color-sand-500: #b9a57b;
+
+  --shadow-soft: 0 1px 2px rgb(16 92 51 / 0.04), 0 4px 16px rgb(16 92 51 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(16 92 51 / 0.05), 0 12px 32px rgb(16 92 51 / 0.1);
+
+  --animate-fade-in: fade-in 0.18s ease-out;
+  --animate-slide-in-end: slide-in-end 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-scale-in: scale-in 0.16s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-in-end {
+    from { transform: translateX(-24px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { transform: scale(0.97); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-sand-50 text-stone-800 antialiased;
+    font-feature-settings: "kern";
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+  }
+  /* الأرقام والرموز داخل النص العربي */
+  .ltr-nums {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@layer components {
+  .prose-ar {
+    @apply text-stone-700 leading-8;
+  }
+  .prose-ar h2 {
+    @apply mt-8 mb-3 text-xl font-bold text-brand-800;
+  }
+  .prose-ar h3 {
+    @apply mt-6 mb-2 text-lg font-bold text-brand-800;
+  }
+  .prose-ar p {
+    @apply my-3;
+  }
+  .prose-ar ul {
+    @apply my-3 list-disc ps-6;
+  }
+  .prose-ar ol {
+    @apply my-3 list-decimal ps-6;
+  }
+  .prose-ar li {
+    @apply my-1;
+  }
+  .prose-ar a {
+    @apply font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600;
+  }
+  .prose-ar strong {
+    @apply font-bold text-stone-900;
+  }
+  .prose-ar blockquote {
+    @apply my-4 border-s-4 border-accent-400 bg-accent-50 px-4 py-2 text-stone-700;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}

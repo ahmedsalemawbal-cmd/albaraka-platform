@@ -1,0 +1,37 @@
+{
+  "name": "albaraka-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "منصة جمعية البركة لحفظ النعمة: الموقع الرسمي والنظام الإداري والمالي والحوكمة",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @albaraka/web dev",
+    "dev:admin": "pnpm --filter @albaraka/admin dev",
+    "build": "pnpm --filter \"./apps/*\" -r build",
+    "build:web": "pnpm --filter @albaraka/web build",
+    "build:admin": "pnpm --filter @albaraka/admin build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "test": "pnpm test:db",
+    "test:db": "tsx supabase/tests/run.ts",
+    "db:types:local": "tsx scripts/dev/gen-types.ts",
+    "db:types": "supabase gen types typescript --linked --schema public > packages/shared/src/database.types.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.20.0",
+    "@types/pg": "^8.15.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "pg": "^8.16.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}
