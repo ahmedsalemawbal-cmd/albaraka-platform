@@ -1,0 +1,21 @@
+<!--
+  قالب «استعادة كلمة المرور» — يُلصق في Supabase: Authentication → Emails → Templates → Reset password
+  العنوان المقترح للرسالة: استعادة كلمة المرور — نظام جمعية البركة
+-->
+<div dir="rtl" style="font-family: Tahoma, Arial, sans-serif; background:#f6f7f5; padding:32px 16px;">
+  <div style="max-width:520px; margin:0 auto; background:#ffffff; border-radius:16px; padding:32px; border:1px solid #e7e5e4;">
+    <h1 style="margin:0 0 8px; color:#0a3c22; font-size:22px;">استعادة كلمة المرور</h1>
+    <p style="margin:0 0 20px; color:#44403c; font-size:15px; line-height:1.9;">
+      وصلنا طلب لتغيير كلمة مرور حسابك في نظام جمعية البركة لحفظ النعمة. اضغط الزر لاختيار كلمة مرور جديدة.
+    </p>
+    <p style="margin:0 0 24px;">
+      <a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&type=recovery"
+         style="display:inline-block; background:#105c33; color:#ffffff; text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:bold; font-size:15px;">
+        تعيين كلمة مرور جديدة
+      </a>
+    </p>
+    <p style="margin:0; color:#78716c; font-size:13px; line-height:1.8;">
+      إن لم تطلب ذلك فتجاهل الرسالة، وستبقى كلمة المرور الحالية كما هي.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+# يطبّق ترحيلات قاعدة البيانات الجديدة على مشروع Supabase الفعلي، وينشر الدوال.
+# يُشغَّل يدويًا فقط (Actions → ترحيل قاعدة البيانات → Run workflow) بعد مراجعة التغييرات.
+name: ترحيل قاعدة البيانات ونشر الدوال
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_functions:
+        description: نشر دالة إدارة المستخدمين أيضًا
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: تطبيق الترحيلات
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: ربط المشروع
+        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+      - name: الترحيلات المعلقة
+        run: supabase migration list
+      - name: تطبيق الترحيلات (بدون البيانات التجريبية)
+        run: supabase db push
+      - name: نشر دالة admin-users
+        if: inputs.deploy_functions
+        run: supabase functions deploy admin-users --project-ref "$SUPABASE_PROJECT_REF"
+      - name: النطاقات المسموح لها باستدعاء الدوال
+        if: inputs.deploy_functions && vars.ALLOWED_ORIGINS != ''
+        run: supabase secrets set ALLOWED_ORIGINS="${{ vars.ALLOWED_ORIGINS }}" --project-ref "$SUPABASE_PROJECT_REF"

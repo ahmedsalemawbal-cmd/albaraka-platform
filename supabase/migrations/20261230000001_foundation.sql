@@ -164,6 +164,28 @@ as $$
 $$;
 comment on function public.my_access is 'الملف الشخصي والأدوار والصلاحيات للمستخدم الحالي، تستخدمها الواجهة لإظهار القوائم.';
 
+create or replace function public.set_user_roles(p_user_id uuid, p_roles public.app_role[])
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  if not public.has_permission('users', 'update') then
+    raise exception 'لا تملك صلاحية إدارة المستخدمين' using errcode = '42501';
+  end if;
+  if p_user_id = auth.uid() and public.has_role('admin') and not ('admin' = any (coalesce(p_roles, '{}'))) then
+    raise exception 'لا يمكنك إزالة دور مدير النظام عن حسابك' using errcode = 'P0001';
+  end if;
+  delete from public.user_roles
+   where user_id = p_user_id and not (role = any (coalesce(p_roles, '{}')));
+  insert into public.user_roles (user_id, role)
+  select p_user_id, r from unnest(coalesce(p_roles, '{}')) as r
+  on conflict do nothing;
+end;
+$$;
+comment on function public.set_user_roles is 'يستبدل أدوار مستخدم في معاملة واحدة، مع تطبيق صلاحيات المنفّذ وحمايات دور مدير النظام.';
+
 -- -----------------------------------------------------------------------------
 -- أدوات مشتركة: الطوابع الزمنية، أرقام المستندات، سجل العمليات
 -- -----------------------------------------------------------------------------
@@ -357,9 +379,7 @@ begin
 end;
 $$;
 
-create trigger on_auth_user_created
-  after insert on auth.users
-  for each row execute function private.handle_new_user();
+-- مشغّل إنشاء الملف الشخصي على auth.users في 20261230000015_auth_storage_hooks.sql
 
 create or replace function private.sync_user_email()
 returns trigger
@@ -375,9 +395,7 @@ begin
 end;
 $$;
 
-create trigger on_auth_user_email_changed
-  after update of email on auth.users
-  for each row execute function private.sync_user_email();
+-- مشغّل مزامنة البريد على auth.users في 20261230000015_auth_storage_hooks.sql
 
 -- حماية الأعمدة الحساسة في الملف الشخصي
 create or replace function private.guard_profile()
@@ -390,6 +408,21 @@ begin
   if auth.uid() is not null and not public.has_permission('users', 'update') then
     if new.is_active is distinct from old.is_active or new.email is distinct from old.email then
       raise exception 'لا تملك صلاحية تعديل حالة الحساب أو البريد' using errcode = '42501';
+    end if;
+  end if;
+
+  -- حسابات مدير النظام: إيقافها لمدير النظام فقط، ولا يُوقف آخر مدير نشط
+  if old.is_active and not new.is_active
+     and exists (select 1 from public.user_roles where user_id = new.id and role = 'admin') then
+    if auth.uid() is not null and not public.has_role('admin') then
+      raise exception 'إيقاف حساب مدير النظام متاح لمدير النظام فقط' using errcode = '42501';
+    end if;
+    if not exists (
+      select 1 from public.user_roles ur
+      join public.profiles p on p.id = ur.user_id and p.is_active
+      where ur.role = 'admin' and ur.user_id <> new.id
+    ) then
+      raise exception 'لا يمكن إيقاف آخر مدير نظام نشط' using errcode = 'P0001';
     end if;
   end if;
   return new;

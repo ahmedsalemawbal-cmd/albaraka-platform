@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# بديل محلي لأمر «supabase db dump» في اختبار النسخ الاحتياطي (يستخدم pg_dump مباشرة)
+set -euo pipefail
+[[ "$1 $2" == "db dump" ]] || { echo "shim: أمر غير مدعوم: $*" >&2; exit 2; }
+shift 2
+url="" file="" mode="schema"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --db-url) url="$2"; shift 2 ;;
+    -f) file="$2"; shift 2 ;;
+    --role-only) mode="roles"; shift ;;
+    --data-only) mode="data"; shift ;;
+    --use-copy) shift ;;
+    *) echo "shim: خيار غير مدعوم $1" >&2; exit 2 ;;
+  esac
+done
+case "$mode" in
+  roles) echo "-- لا أدوار مخصصة في قاعدة الاختبار" > "$file" ;;
+  # مثل أداة Supabase: إنشاء المخططات بصيغة IF NOT EXISTS
+  schema) pg_dump --schema-only --no-owner --no-privileges --schema=public --schema=private "$url" \
+            | sed -E 's/^CREATE SCHEMA ([^;]+);/CREATE SCHEMA IF NOT EXISTS \1;/' > "$file" ;;
+  data)
+    {
+      pg_dump --data-only --no-owner --no-privileges --table=auth.users --table=auth.identities "$url"
+      pg_dump --data-only --no-owner --no-privileges --schema=public --schema=private "$url"
+    } > "$file" ;;
+esac

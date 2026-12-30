@@ -1,0 +1,62 @@
+name: الفحص والاختبارات
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: الأنواع والتنسيق والبناء
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - name: بناء الموقع والنظام (وضع العرض)
+        run: pnpm build
+
+  database:
+    name: قاعدة البيانات والصلاحيات والنسخ الاحتياطي
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: أدوات التشفير وعميل Postgres
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age postgresql-client
+      - name: اختبارات الصلاحيات ومنطق الأعمال (RLS)
+        run: pnpm test:db
+      - name: اختبار النسخ الاحتياطي والاستعادة
+        run: bash scripts/backup/test/smoke.sh

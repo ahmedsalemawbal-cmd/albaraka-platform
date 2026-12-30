@@ -83,6 +83,10 @@ export function createSupabaseProvider(config: SupabaseConfig): DataProvider & {
       const { error } = await client.auth.updateUser({ password });
       if (error) throw translateError(error);
     },
+    async verifyEmailLink(tokenHash, type) {
+      const { error } = await client.auth.verifyOtp({ token_hash: tokenHash, type });
+      if (error) throw translateError(error);
+    },
   };
 
   const storage: StorageApi = {

@@ -43,6 +43,9 @@ export interface Session {
   email: string | null;
 }
 
+/** أنواع روابط البريد التي تُتحقق برمز token_hash (قوالب البريد في docs/email-templates) */
+export type EmailLinkType = 'invite' | 'recovery' | 'magiclink' | 'email' | 'email_change';
+
 export interface AuthApi {
   getSession(): Promise<Session | null>;
   onChange(callback: (session: Session | null) => void): () => void;
@@ -50,6 +53,8 @@ export interface AuthApi {
   signOut(): Promise<void>;
   sendPasswordReset(email: string, redirectTo: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
+  /** يتحقق من رابط الدعوة أو الاستعادة ويُنشئ الجلسة (يعمل حتى لو فُتح الرابط على جهاز آخر) */
+  verifyEmailLink(tokenHash: string, type: EmailLinkType): Promise<void>;
 }
 
 export interface StorageApi {

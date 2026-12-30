@@ -273,6 +273,9 @@ export function createDemoProvider(dataset: DemoDataset, options: DemoOptions): 
     async updatePassword() {
       demoReadOnly();
     },
+    async verifyEmailLink() {
+      demoReadOnly();
+    },
   };
 
   const storage: StorageApi = {

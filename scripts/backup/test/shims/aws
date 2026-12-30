@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# بديل محلي لأوامر aws s3 المستخدمة في سكربتات النسخ (التخزين في مجلد FAKE_S3_DIR)
+set -euo pipefail
+root="${FAKE_S3_DIR:?}"
+args=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --endpoint-url) shift 2 ;;
+    --only-show-errors|--recursive) shift ;;
+    *) args+=("$1"); shift ;;
+  esac
+done
+set -- "${args[@]}"
+path() { local u="${1#s3://}"; echo "$root/$u"; }
+case "$1 $2" in
+  "s3 cp")
+    src="$3" dst="$4"
+    if [[ "$src" == s3://* && "$dst" == "-" ]]; then cat "$(path "$src")"
+    elif [[ "$src" == s3://* ]]; then cp "$(path "$src")" "$dst"
+    elif [[ "$src" == "-" ]]; then mkdir -p "$(dirname "$(path "$dst")")"; cat > "$(path "$dst")"
+    elif [[ -d "$src" ]]; then mkdir -p "$(path "$dst")"; cp -r "$src"/. "$(path "$dst")"
+    else mkdir -p "$(dirname "$(path "$dst")")"; cp "$src" "$(path "$dst")"
+    fi ;;
+  "s3 rm") rm -f "$(path "$3")" ;;
+  "s3api list-objects-v2")
+    bucket="" prefix=""
+    shift 2
+    while [[ $# -gt 0 ]]; do
+      case "$1" in --bucket) bucket="$2"; shift 2 ;; --prefix) prefix="$2"; shift 2 ;; *) shift ;; esac
+    done
+    dir="$root/$bucket"
+    echo '{"Contents":['
+    first=1
+    if [[ -d "$dir" ]]; then
+      while IFS= read -r f; do
+        key="${f#"$dir"/}"
+        [[ "$key" == "$prefix"* ]] || continue
+        modified="$(date -u -r "$f" +%Y-%m-%dT%H:%M:%S.000Z)"
+        [[ $first -eq 1 ]] || echo ','
+        printf '{"Key":"%s","LastModified":"%s"}' "$key" "$modified"
+        first=0
+      done < <(find "$dir" -type f | sort)
+    fi
+    echo ']}' ;;
+  *) echo "shim: أمر aws غير مدعوم: $*" >&2; exit 2 ;;
+esac

@@ -23,6 +23,7 @@ import { Info, Pencil, Power, UserCog, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
 import { PageHeader } from '@/components/PageHeader';
+import { env } from '@/env';
 import { data } from '@/lib/data';
 import { useDocumentTitle } from '@/lib/hooks';
 
@@ -110,7 +111,7 @@ export function UsersPage() {
         action: 'invite',
         ...invite,
         roles: inviteRoles,
-        redirect_to: `${window.location.origin}${window.location.pathname}`,
+        redirect_to: `${window.location.origin}${env.base}${env.router === 'hash' ? '#/' : ''}reset-password`,
       }),
     onSuccess: () => {
       toast.success('أُرسلت الدعوة إلى بريد المستخدم');

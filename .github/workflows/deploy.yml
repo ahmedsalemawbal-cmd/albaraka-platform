@@ -1,0 +1,71 @@
+# ينشر الموقع العام والنظام الإداري على استضافة Hostinger عبر FTP عند كل تحديث على main.
+# يعمل فقط بعد ضبط المتغير DEPLOY_ENABLED=true والأسرار (انظر docs/deployment.md).
+name: النشر على Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: بناء ونشر
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: بناء نسخة الإنتاج
+        env:
+          VITE_DATA_MODE: supabase
+          VITE_ROUTER: browser
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
+          VITE_ADMIN_URL: ${{ vars.ADMIN_URL }}
+        run: |
+          # لا ننشر نسخة العرض التجريبي بالخطأ
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::error::اضبط المتغيرين SUPABASE_URL و SUPABASE_ANON_KEY في إعدادات المستودع"
+            exit 1
+          fi
+          pnpm build
+
+      - name: رفع الموقع العام
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ${{ vars.HOSTINGER_FTP_PROTOCOL || 'ftps' }}
+          local-dir: apps/web/dist/
+          server-dir: ${{ vars.HOSTINGER_WEB_DIR || 'public_html/' }}
+
+      - name: رفع النظام الإداري
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
+          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
+          protocol: ${{ vars.HOSTINGER_FTP_PROTOCOL || 'ftps' }}
+          local-dir: apps/admin/dist/
+          server-dir: ${{ vars.HOSTINGER_ADMIN_DIR || 'public_html/system/' }}

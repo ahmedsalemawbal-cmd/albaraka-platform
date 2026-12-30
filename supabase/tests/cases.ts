@@ -220,6 +220,26 @@ test('حماية الأدوار: لا يمنح admin إلا admin، ولا يُ�
   });
 });
 
+test('ضبط الأدوار دفعة واحدة: يستبدل الأدوار ويحمي دور مدير النظام وآخر مدير نشط', async ({ pool }) => {
+  await as(pool, user('admin'), async (c) => {
+    await c.query(`select public.set_user_roles($1, array['volunteers', 'viewer']::public.app_role[])`, [USERS.media]);
+    const roles = await c.query(`select role::text from public.user_roles where user_id = $1 order by role`, [USERS.media]);
+    assertEqual(roles.rows.map((r) => r.role).sort().join(','), 'viewer,volunteers', 'الأدوار استُبدلت بالكامل');
+    await expectFailure(c, `select public.set_user_roles($1, array['manager']::public.app_role[])`, [USERS.admin],
+      /حسابك/, 'مدير النظام لا يزيل دوره عن نفسه');
+    await expectFailure(c, `update public.profiles set is_active = false where id = $1`, [USERS.admin],
+      /آخر مدير نظام/, 'لا يوقف آخر مدير نظام نشط');
+  });
+  await as(pool, user('manager'), async (c) => {
+    await expectFailure(c, `select public.set_user_roles($1, array['viewer']::public.app_role[])`, [USERS.media],
+      /صلاحية إدارة المستخدمين/, 'المدير التنفيذي لا يدير الأدوار');
+  });
+  await as(pool, anon, async (c) => {
+    await expectFailure(c, `select public.set_user_roles($1, array['admin']::public.app_role[])`, [USERS.media],
+      /permission denied/, 'الزائر لا يصل للدالة');
+  });
+});
+
 test('مصفوفة الصلاحيات يعدّلها مدير النظام فقط', async ({ pool }) => {
   await as(pool, user('manager'), async (c) => {
     const r = await c.query(`update public.role_permissions set can_delete = true where role = 'viewer' returning role`);

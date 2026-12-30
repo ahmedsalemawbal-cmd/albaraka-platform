@@ -1,0 +1,61 @@
+# اختبار استعادة شهري: يأخذ آخر نسخة لقاعدة البيانات، يفك تشفيرها، ويستعيدها في Supabase محلي فارغ
+# داخل GitHub Actions، ثم يقارن عدد الصفوف في كل جدول. فشل هذا الاختبار يصل تنبيهه بالبريد لمالك المستودع.
+name: اختبار استعادة النسخ الاحتياطية
+
+on:
+  schedule:
+    - cron: '23 1 3 * *' # اليوم الثالث من كل شهر
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: استعادة تجريبية ومطابقة
+    if: vars.BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: backups
+    timeout-minutes: 45
+    env:
+      BACKUP_S3_BUCKET: ${{ vars.BACKUP_S3_BUCKET }}
+      BACKUP_S3_PREFIX: ${{ vars.BACKUP_S3_PREFIX }}
+      BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ${{ vars.BACKUP_S3_REGION || 'auto' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: الأدوات
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age postgresql-client jq
+      - name: تشغيل Supabase محلي فارغ (بدون ترحيلات)
+        run: |
+          mkdir -p "$RUNNER_TEMP/restore-test" && cd "$RUNNER_TEMP/restore-test"
+          supabase init
+          supabase start
+      - name: تنزيل آخر نسخة واستعادتها ومقارنة الصفوف
+        env:
+          BACKUP_AGE_IDENTITY: ${{ secrets.BACKUP_AGE_IDENTITY }}
+        run: |
+          set -euo pipefail
+          source scripts/backup/lib.sh
+          key_file="$RUNNER_TEMP/backup.key"
+          umask 077 && printf '%s\n' "$BACKUP_AGE_IDENTITY" > "$key_file"
+          prefix="${BACKUP_S3_PREFIX:-albaraka}/db/daily/"
+          latest="$(s3 s3api list-objects-v2 --bucket "$BACKUP_S3_BUCKET" --prefix "$prefix" --output json \
+            | jq -r '.Contents // [] | sort_by(.LastModified) | last | .Key // empty')"
+          [ -n "$latest" ] || { echo "::error::لا توجد نسخ احتياطية"; exit 1; }
+          echo "آخر نسخة: $latest"
+          BACKUP_AGE_IDENTITY_FILE="$key_file" \
+          TARGET_DB_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
+            bash scripts/backup/restore-db.sh "s3://$BACKUP_S3_BUCKET/$latest"
+          rm -f "$key_file"
+          echo "### اختبار الاستعادة ✅" >> "$GITHUB_STEP_SUMMARY"
+          echo "- النسخة: \`$latest\`" >> "$GITHUB_STEP_SUMMARY"

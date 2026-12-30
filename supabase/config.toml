@@ -1,0 +1,48 @@
+# إعدادات Supabase CLI للتطوير المحلي (supabase start) ولنشر الدوال.
+# ملاحظة: مشروع Supabase السحابي لا يقرأ هذا الملف تلقائيًا؛ الإعدادات المقابلة تُضبط من لوحة التحكم
+# كما في docs/setup.md (أهمها: إيقاف التسجيل الذاتي، وروابط إعادة التوجيه).
+
+project_id = "albaraka-platform"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+# البيانات التجريبية للتطوير المحلي فقط، لا تُشغَّل على مشروع الجمعية الفعلي
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:5174"
+additional_redirect_urls = ["http://localhost:5174/**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+# الحسابات بالدعوة فقط من صفحة المستخدمين في النظام
+enable_signup = false
+enable_anonymous_sign_ins = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = false
+double_confirm_changes = true
+enable_confirmations = false
+secure_password_change = true
+
+[functions.admin-users]
+enabled = true
+verify_jwt = true

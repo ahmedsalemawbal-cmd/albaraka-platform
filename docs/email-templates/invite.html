@@ -1,0 +1,22 @@
+<!--
+  قالب «دعوة مستخدم» — يُلصق في Supabase: Authentication → Emails → Templates → Invite user
+  العنوان المقترح للرسالة: دعوة للانضمام إلى نظام جمعية البركة لحفظ النعمة
+  يستخدم token_hash ليعمل الرابط على أي جهاز، وصفحة reset-password في النظام تتحقق منه.
+-->
+<div dir="rtl" style="font-family: Tahoma, Arial, sans-serif; background:#f6f7f5; padding:32px 16px;">
+  <div style="max-width:520px; margin:0 auto; background:#ffffff; border-radius:16px; padding:32px; border:1px solid #e7e5e4;">
+    <h1 style="margin:0 0 8px; color:#0a3c22; font-size:22px;">مرحبًا {{ .Data.full_name }}</h1>
+    <p style="margin:0 0 20px; color:#44403c; font-size:15px; line-height:1.9;">
+      أُضيف حسابك إلى النظام الإداري لجمعية البركة لحفظ النعمة. اضغط الزر لاختيار كلمة المرور وتفعيل حسابك.
+    </p>
+    <p style="margin:0 0 24px;">
+      <a href="{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&type=invite"
+         style="display:inline-block; background:#105c33; color:#ffffff; text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:bold; font-size:15px;">
+        تفعيل الحساب
+      </a>
+    </p>
+    <p style="margin:0; color:#78716c; font-size:13px; line-height:1.8;">
+      الرابط صالح لمدة محدودة ولمرة واحدة. إن لم تكن تتوقع هذه الرسالة فتجاهلها.
+    </p>
+  </div>
+</div>
