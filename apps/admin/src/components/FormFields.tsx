@@ -1,4 +1,5 @@
 import { toOptions, type Values } from '@albaraka/shared';
+import { Fragment } from 'react';
 import { cn, Field, Input, Select, Switch, Textarea } from '@albaraka/ui';
 import { Controller, type Control, type FieldErrors, useWatch } from 'react-hook-form';
 import type { FieldDef } from '@/resources/types';
@@ -27,10 +28,11 @@ export function FormFields({
         const disabled = mode === 'edit' && f.readOnlyOnEdit;
         const wide = f.span === 2 || ['textarea', 'markdown', 'tags', 'image', 'file'].includes(f.type);
         return (
-          <div key={f.name} className={cn(wide && 'sm:col-span-2')}>
+          <Fragment key={f.name}>
             {f.section ? (
-              <h4 className="mb-4 border-b border-sand-200 pb-2 text-sm font-bold text-brand-800">{f.section}</h4>
+              <h4 className="border-b border-sand-200 pb-2 text-sm font-bold text-brand-800 sm:col-span-2 [&:not(:first-child)]:mt-3">{f.section}</h4>
             ) : null}
+          <div className={cn(wide && 'sm:col-span-2')}>
             <Field label={f.type === 'boolean' ? undefined : f.label} hint={f.hint} error={error} required={f.required}>
               {(a11y) => (
                 <Controller
@@ -209,6 +211,7 @@ export function FormFields({
               )}
             </Field>
           </div>
+          </Fragment>
         );
       })}
     </div>

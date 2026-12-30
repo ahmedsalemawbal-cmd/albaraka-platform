@@ -184,7 +184,7 @@ begin
            'المطبخ المركزي - شركة الوادي', 'بوفيه فندق الواحة', 'مطعم البيت الشعبي', 'استراحة المناسبات الكبرى',
            'أسر متبرعة (بلاغات منزلية)', 'سوق الخضار المركزي', 'مطعم الأصالة'], name)) into s_ids from ins;
 
-  for k in 0..47 loop
+  for k in select g from generate_series(0, 47) as g order by (g * 37) % 175 desc, g loop
     insert into public.food_receipts (source_id, received_at, food_type, description, quantity, unit, estimated_meals,
                                       condition, storage_location, initiative_id, received_by, status)
     values (
@@ -228,15 +228,15 @@ begin
     insert into public.beneficiaries (kind, full_name, gender, phone, district, members_count, category, status, housing,
                                       registered_at, is_verified, notes)
     select
-      case when g % 6 = 0 then 'individual' else 'family' end,
+      case when g % 6 = 5 then 'individual' else 'family' end,
       (array['أسرة أبو سعد', 'أسرة أم خالد', 'أسرة العم صالح', 'أسرة أبو ناصر', 'أسرة أم ريم', 'العم حسن',
              'أسرة أبو يوسف', 'أسرة أم عبدالرحمن', 'أسرة أبو علي', 'أسرة أم نورة', 'أسرة أبو فهد', 'الخالة فاطمة',
              'أسرة أبو مازن', 'أسرة أم هاني', 'أسرة أبو بدر', 'أسرة أم سلطان', 'أسرة أبو راشد', 'العم إبراهيم',
              'أسرة أبو عمر', 'أسرة أم جود', 'أسرة أبو زياد', 'أسرة أم لمى', 'أسرة أبو تركي', 'الخالة مريم'])[g + 1],
-      case when g % 4 = 1 then 'female' else 'male' end,
+      case when g in (11, 23) then 'female' when g % 6 = 5 then 'male' when g % 4 = 1 then 'female' else 'male' end,
       '054' || lpad((1000000 + g * 7919)::text, 7, '0'),
       (array['وسط بيش', 'حي الروضة', 'حي الصفا', 'الشمال', 'حي الفيصلية', 'حي النزهة'])[1 + g % 6],
-      case when g % 6 = 0 then 1 else 3 + (g * 3) % 7 end,
+      case when g % 6 = 5 then 1 else 3 + (g * 3) % 7 end,
       (array['needy_family', 'low_income', 'orphans', 'widow', 'elderly', 'disabled', 'low_income'])[1 + g % 7],
       case when g = 23 then 'suspended' else 'active' end,
       (array['rented', 'owned', 'rented', 'shared'])[1 + g % 4],
@@ -330,7 +330,7 @@ begin
     (bud, cat_exp[1], 55000), (bud, cat_exp[2], 30000), (bud, cat_exp[3], 18000), (bud, cat_exp[4], 24000),
     (bud, cat_exp[5], 36000), (bud, cat_exp[6], 12000), (bud, cat_exp[7], 15000), (bud, cat_exp[8], 20000);
 
-  for k in 0..33 loop
+  for k in select g from generate_series(0, 33) as g order by (g * 13) % 175 desc, g loop
     insert into public.revenues (revenue_date, category_id, amount, donor_name, donor_type, payment_method, reference_no,
                                  restriction, initiative_id, budget_id, description, receipt_issued)
     values (
@@ -349,7 +349,7 @@ begin
     );
   end loop;
 
-  for k in 0..29 loop
+  for k in select g from generate_series(0, 29) as g order by (g * 11) % 170 desc, g loop
     -- المصروفات المعتمدة يُدخلها المحاسب ثم يعتمدها المدير التنفيذي
     perform set_config('request.jwt.claims', json_build_object('sub', u_finance, 'role', 'authenticated')::text, true);
     insert into public.expenses (expense_date, category_id, amount, payee, payment_method, reference_no, initiative_id, budget_id, description)

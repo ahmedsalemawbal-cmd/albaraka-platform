@@ -100,6 +100,8 @@ export interface FilterDef {
   type: 'select' | 'relation' | 'date-range' | 'boolean';
   options?: OptionMap;
   relation?: RelationSpec;
+  /** العمود طابع زمني (timestamptz) وليس تاريخًا مجردًا */
+  timestamp?: boolean;
 }
 
 export interface DetailItem {
@@ -144,6 +146,7 @@ export interface RowAction {
 }
 
 export interface ActionContext {
+  userId: string | null;
   can: (module: AppModule, action?: Action) => boolean;
   hasRole: (...roles: import('@albaraka/shared').AppRole[]) => boolean;
   navigate: (to: string) => void;
@@ -180,6 +183,8 @@ export interface ResourceConfig {
     sections?: DetailSection[];
     related?: RelatedDef[];
     attachments?: boolean;
+    attachmentsLabel?: string;
+    attachmentsHint?: string;
     history?: boolean;
   };
   defaults?: () => Values;
@@ -192,4 +197,6 @@ export interface ResourceConfig {
   formSize?: 'md' | 'lg' | 'xl';
   /** فلاتر ثابتة دائمًا (مثل نوع التصنيف) */
   baseFilters?: Filter[];
+  /** متاح لكل الفريق (والصلاحية الفعلية تحددها RLS)، مثل المهام */
+  openToStaff?: boolean;
 }

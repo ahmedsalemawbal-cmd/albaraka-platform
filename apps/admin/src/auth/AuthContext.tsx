@@ -63,7 +63,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let active = true;
     void data()
       .auth.getSession()
-      .then((s) => active && load(s));
+      .then((s) => {
+        if (active) void load(s);
+      });
     const unsubscribe = data().auth.onChange((s) => {
       if (active) void load(s);
     });
