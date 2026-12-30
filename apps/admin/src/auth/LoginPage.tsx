@@ -60,7 +60,7 @@ export function LoginPage() {
         <div className="relative max-w-md">
           <h1 className="text-4xl leading-tight font-bold text-white">نحفظ النعمة.. ونوصلها لمستحقيها</h1>
           <p className="mt-4 text-lg leading-8 text-brand-100">
-            النظام الداخلي لإدارة المبادرات وحفظ النعمة والمستفيدين والمتطوعين والشراكات والمالية والحوكمة، في منصة وحدة.
+            النظام الداخلي لإدارة المبادرات وحفظ النعمة والمستفيدين والمتطوعين والشراكات والمالية والحوكمة، في منصة واحدة.
           </p>
         </div>
         <p className="relative flex items-center gap-2 text-sm text-brand-200">
