@@ -19,6 +19,8 @@ export interface DemoDataset {
   generatedAt: string;
   tables: Record<string, Values[]>;
   users: Record<string, DemoUserData>;
+  /** أرقام الأثر العامة (نفس public_stats) لصفحة الدخول */
+  publicStats?: Record<string, number>;
 }
 
 export interface DemoOptions {
@@ -396,6 +398,8 @@ export function createDemoProvider(dataset: DemoDataset, options: DemoOptions): 
     async rpc<T>(fn: string, args: Values = {}): Promise<T> {
       const user = currentUser();
       switch (fn) {
+        case 'public_stats':
+          return (dataset.publicStats ?? null) as T;
         case 'my_access':
           return (user?.my_access ?? null) as T;
         case 'dashboard_summary':

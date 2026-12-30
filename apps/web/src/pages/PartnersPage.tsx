@@ -1,6 +1,7 @@
 import { labelOf, normalizeSaudiPhone, PARTNER_TYPE, toOptions } from '@albaraka/shared';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
+import { CircleCheck } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { FormError, Honeypot, SelectField, SuccessPanel, TextAreaField, TextField } from '@/components/FormKit';
@@ -124,19 +125,19 @@ export default function PartnersPage() {
         ) : (data ?? []).length === 0 ? (
           <EmptyBlock title="سيُعلن عن شركائنا هنا قريبًا" />
         ) : (
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {(data ?? []).map((p) => {
+          <ul className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
+            {(data ?? []).map((p, i) => {
               const content = (
                 <>
-                  <PartnerMark name={p.name} path={p.logo_path} type={p.partner_type} />
-                  <span className="text-[15px] font-bold leading-6 text-stone-800">{p.name}</span>
-                  <span className="text-[13px] text-stone-500">{p.sector || (p.partner_type ? labelOf(PARTNER_TYPE, p.partner_type) : '')}</span>
+                  <PartnerMark name={p.name} path={p.logo_path} type={p.partner_type} tone={i % 2 ? 'orange' : 'green'} />
+                  <span className="mt-1 text-[15.5px] font-extrabold leading-6 text-ink">{p.name}</span>
+                  <span className="text-[13px] text-muted">{p.sector || (p.partner_type ? labelOf(PARTNER_TYPE, p.partner_type) : '')}</span>
                 </>
               );
               return (
-                <li key={p.id} className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+                <li key={p.id} className="overflow-hidden rounded-[20px] border border-line bg-white">
                   {p.website ? (
-                    <a href={p.website} target="_blank" rel="noreferrer" className="flex h-full flex-col items-center justify-center gap-2 px-4 py-8 text-center hover:bg-brand-50">
+                    <a href={p.website} target="_blank" rel="noreferrer" className="lift flex h-full flex-col items-center justify-center gap-2 px-4 py-8 text-center">
                       {content}
                     </a>
                   ) : (
@@ -149,20 +150,24 @@ export default function PartnersPage() {
         )}
       </div>
 
-      <section id="join" className="scroll-mt-24 border-t border-brand-100 bg-leaf">
+      <section id="join" className="pat-green scroll-mt-24 bg-leaf">
         <div className="container-site grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <h2 className="section-title">كن شريكًا</h2>
-            <p className="measure mt-4 text-[17px] leading-8 text-stone-600">
+            <span className="pill">شراكة</span>
+            <h2 className="section-title mt-4">كن شريكًا</h2>
+            <p className="measure mt-4 text-[17px] leading-8 text-body">
               إن كانت جهتكم تقدم الطعام يوميًا أو تقيم مناسبات، أو ترغب في رعاية مبادرة، فأرسلوا الطلب وسنتواصل معكم لترتيب آلية الاستلام أو الاتفاقية المناسبة.
             </p>
-            <ul className="mt-6 space-y-3 text-[16px] text-stone-700">
-              <li className="border-s-2 border-brand-300 ps-4">استلام منظّم للفائض في الأوقات التي تناسبكم</li>
-              <li className="border-s-2 border-brand-300 ps-4">تقارير دورية بما حُفظ ووُزّع من فائضكم</li>
-              <li className="border-s-2 border-brand-300 ps-4">إبراز شراكتكم في موقع الجمعية وتقاريرها</li>
+            <ul className="mt-6 space-y-3.5 text-[16px] font-semibold text-ink">
+              {['استلام منظّم للفائض في الأوقات التي تناسبكم', 'تقارير دورية بما حُفظ ووُزّع من فائضكم', 'إبراز شراكتكم في موقع الجمعية وتقاريرها'].map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <CircleCheck className="mt-1 size-5 shrink-0 text-brand-700" strokeWidth={2.2} aria-hidden />
+                  {point}
+                </li>
+              ))}
             </ul>
           </div>
-          <div className="rounded-[28px] border border-stone-200 bg-white p-6 sm:p-8">
+          <div className="rounded-[28px] bg-white p-6 shadow-[0_26px_60px_rgb(11_61_35/0.1)] sm:p-9">
             <PartnershipForm />
           </div>
         </div>

@@ -82,7 +82,7 @@ function ContactForm() {
         <TextField label="البريد الإلكتروني" type="email" dir="ltr" autoComplete="email" error={errors.email?.message} {...form.register('email')} />
         <TextAreaField label="الرسالة" required rows={6} error={errors.message?.message} className="sm:col-span-2" {...form.register('message')} />
       </div>
-      <p className="text-[14px] text-stone-500">يكفي رقم الجوال أو البريد الإلكتروني للرد عليك.</p>
+      <p className="text-[14px] text-muted">يكفي رقم الجوال أو البريد الإلكتروني للرد عليك.</p>
       <Honeypot registration={form.register('website')} />
       <FormError message={mutation.error ? mutation.error.message : null} />
       <button type="submit" className="btn-palm min-w-40" disabled={mutation.isPending}>
@@ -97,8 +97,8 @@ function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; ch
     <div className="flex gap-4 py-4 first:pt-0 last:pb-0">
       <span className="mt-1 text-brand-600">{icon}</span>
       <div>
-        <p className="text-[14px] text-stone-500">{label}</p>
-        <div className="mt-0.5 text-[16px] font-semibold text-stone-800">{children}</div>
+        <p className="text-[14px] text-muted">{label}</p>
+        <div className="mt-0.5 text-[16px] font-semibold text-ink">{children}</div>
       </div>
     </div>
   );
@@ -136,8 +136,8 @@ export default function ContactPage() {
     <>
       <PageHeader title="تواصل معنا" description="لبلاغ فائض طعام، أو استفسار، أو اقتراح. فريق الجمعية يرد خلال أيام العمل." crumbs={[{ label: 'تواصل معنا' }]} />
       <div className="container-site grid gap-12 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-[28px] border border-stone-200 p-6 sm:p-8">
-          <h2 className="font-display text-[24px] font-bold">أرسل رسالة</h2>
+        <div className="rounded-[28px] border border-line p-6 sm:p-8">
+          <h2 className="text-[24px] font-extrabold">أرسل رسالة</h2>
           <div className="mt-6">
             <ContactForm />
           </div>
@@ -146,8 +146,8 @@ export default function ContactPage() {
         <div className="space-y-8">
           {surplus ? (
             <div className="rounded-[28px] border-2 border-accent-300 bg-accent-50 p-6">
-              <h2 className="font-display text-[20px] font-bold text-brand-900">عندك فائض طعام الآن؟</h2>
-              <p className="mt-2 text-[15px] leading-7 text-stone-700">الأسرع أن تراسلنا على واتساب. جهّزنا لك رسالة فيها الأسئلة التي يحتاجها فريق الاستلام.</p>
+              <h2 className="text-[20px] font-extrabold text-brand-900">عندك فائض طعام الآن؟</h2>
+              <p className="mt-2 text-[15px] leading-7 text-body">الأسرع أن تراسلنا على واتساب. جهّزنا لك رسالة فيها الأسئلة التي يحتاجها فريق الاستلام.</p>
               <a href={surplus} target="_blank" rel="noreferrer" className="btn-mango mt-4">
                 <MessageCircle className="size-5" aria-hidden />
                 بلّغ عبر واتساب
@@ -155,7 +155,7 @@ export default function ContactPage() {
             </div>
           ) : null}
 
-          <div className="divide-y divide-stone-200">
+          <div className="divide-y divide-line">
             {contact?.phone && tel ? (
               <InfoRow icon={<Phone className="size-5" aria-hidden />} label="الهاتف">
                 <a href={tel} className="ltr-nums hover:text-brand-700">
@@ -196,7 +196,7 @@ export default function ContactPage() {
 
           {donation?.iban ? (
             <div className="rounded-[28px] bg-night p-6 text-white">
-              <h2 className="font-display text-[20px] font-bold text-white">ادعم الجمعية</h2>
+              <h2 className="text-[20px] font-extrabold text-white">ادعم الجمعية</h2>
               <p className="mt-2 text-[15px] leading-7 text-white/75">{donation.note || 'تبرعك يغطي تكاليف النقل والتغليف وحفظ الطعام حتى يصل لمستحقيه.'}</p>
               <dl className="mt-4 space-y-2 text-[15px]">
                 {donation.bank_name ? (

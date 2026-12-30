@@ -13,8 +13,7 @@
   "dependencies": {
     "@albaraka/shared": "workspace:*",
     "@albaraka/ui": "workspace:*",
-    "@fontsource/ibm-plex-sans-arabic": "^5.2.6",
-    "@fontsource/reem-kufi": "^5.2.6",
+    "@fontsource-variable/cairo": "^5.2.6",
     "@hookform/resolvers": "^5.2.0",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.16",

@@ -221,7 +221,7 @@ as $$
   select jsonb_build_object(
     'stats', public.public_stats(),
     'initiatives', coalesce((
-      select jsonb_agg(private.public_initiative_json(to_jsonb(i)) order by i.is_featured desc, i.sort_order, i.start_date desc nulls last)
+      select jsonb_agg(private.public_initiative_json(to_jsonb(i)) || jsonb_build_object('meals_saved', coalesce((select sum(r.estimated_meals) from public.food_receipts r where r.initiative_id = i.id and r.condition <> 'rejected'), 0)) order by i.is_featured desc, i.sort_order, i.start_date desc nulls last)
       from (
         select * from public.initiatives
         where is_public and status in ('active', 'planned', 'completed')
@@ -267,7 +267,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select coalesce(jsonb_agg(private.public_initiative_json(to_jsonb(i))
+  select coalesce(jsonb_agg(private.public_initiative_json(to_jsonb(i)) || jsonb_build_object('meals_saved', coalesce((select sum(r.estimated_meals) from public.food_receipts r where r.initiative_id = i.id and r.condition <> 'rejected'), 0))
            order by (i.status = 'active') desc, i.sort_order, i.start_date desc nulls last), '[]'::jsonb)
   from public.initiatives i
   where i.is_public

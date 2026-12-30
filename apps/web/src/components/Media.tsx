@@ -57,16 +57,35 @@ const TYPE_ICONS: Record<string, LucideIcon> = {
 };
 
 /** شعار الشريك، أو أيقونة نوع الجهة إن لم يُرفع شعار */
-export function PartnerMark({ name, path, type, className }: { name: string; path: string | null; type?: string | null; className?: string }) {
+export function PartnerMark({
+  name,
+  path,
+  type,
+  className,
+  tone = 'green',
+}: {
+  name: string;
+  path: string | null;
+  type?: string | null;
+  className?: string;
+  tone?: 'green' | 'orange';
+}) {
   const [failed, setFailed] = useState(false);
   const src = mediaUrl(path);
   if (src && !failed) {
-    return <img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} className={cn('max-h-14 w-auto object-contain', className)} />;
+    return <img src={src} alt={name} loading="lazy" onError={() => setFailed(true)} className={cn('mx-auto max-h-14 w-auto object-contain', className)} />;
   }
   const Icon = (type && TYPE_ICONS[type]) || Handshake;
   return (
-    <span aria-hidden className={cn('flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600', className)}>
-      <Icon className="size-6" strokeWidth={1.75} />
+    <span
+      aria-hidden
+      className={cn(
+        'mx-auto flex size-14 items-center justify-center rounded-2xl',
+        tone === 'orange' ? 'bg-peach text-accent-600' : 'bg-mint text-brand-700',
+        className,
+      )}
+    >
+      <Icon className="size-[26px]" strokeWidth={2} />
     </span>
   );
 }

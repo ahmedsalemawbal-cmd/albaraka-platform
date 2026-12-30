@@ -41,10 +41,10 @@ export default function PublicationsPage() {
           <div className="space-y-14">
             {groupByYear(data ?? []).map(([year, items]) => (
               <section key={year} aria-labelledby={`y-${year}`} className="grid gap-6 lg:grid-cols-[160px_1fr]">
-                <h2 id={`y-${year}`} className="font-display text-[34px] font-bold leading-none tabular-nums text-brand-800">
+                <h2 id={`y-${year}`} className="text-[34px] font-extrabold leading-none tabular-nums text-brand-800">
                   {year}
                 </h2>
-                <ul className="divide-y divide-stone-200 border-y border-stone-200">
+                <ul className="divide-y divide-line border-y border-line">
                   {items.map((item) => {
                     const file = mediaUrl(item.file_path);
                     return (
@@ -55,9 +55,9 @@ export default function PublicationsPage() {
                           </span>
                           <div>
                             <p className="text-[14px] font-semibold text-accent-700">{labelOf(PUBLICATION_TYPE, item.pub_type)}</p>
-                            <h3 className="mt-0.5 text-[20px] font-bold">{item.title}</h3>
-                            {item.summary ? <p className="mt-1 text-[15px] leading-7 text-stone-600">{item.summary}</p> : null}
-                            {item.published_at ? <p className="mt-1 text-[13px] text-stone-500">نُشر في {formatDate(item.published_at)}</p> : null}
+                            <h3 className="mt-0.5 text-[20px] font-extrabold">{item.title}</h3>
+                            {item.summary ? <p className="mt-1 text-[15px] leading-7 text-body">{item.summary}</p> : null}
+                            {item.published_at ? <p className="mt-1 text-[13px] text-muted">نُشر في {formatDate(item.published_at)}</p> : null}
                           </div>
                         </div>
                         {file && item.file_path ? (
@@ -66,7 +66,7 @@ export default function PublicationsPage() {
                             تحميل الملف
                           </a>
                         ) : (
-                          <span className="shrink-0 text-[14px] text-stone-500">الملف قيد الإعداد</span>
+                          <span className="shrink-0 text-[14px] text-muted">الملف قيد الإعداد</span>
                         )}
                       </li>
                     );

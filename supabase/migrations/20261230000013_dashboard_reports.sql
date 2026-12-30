@@ -22,6 +22,12 @@ declare
   v_today date := private.riyadh_today();
   v_month date := date_trunc('month', private.riyadh_today())::date;
   v_year date := date_trunc('year', private.riyadh_today())::date;
+  -- الفترة المقابلة من الشهر السابق (نفس عدد الأيام المنقضية) لمقارنة عادلة في منتصف الشهر
+  v_prev_month date := (date_trunc('month', private.riyadh_today()) - interval '1 month')::date;
+  v_prev_cut date := least(
+    date_trunc('month', private.riyadh_today())::date,
+    (date_trunc('month', private.riyadh_today()) - interval '1 month')::date
+      + (private.riyadh_today() - date_trunc('month', private.riyadh_today())::date) + 1);
   v_uid uuid := auth.uid();
   v_result jsonb := '{}'::jsonb;
   v_inbox jsonb := '{}'::jsonb;
@@ -71,7 +77,22 @@ begin
       'distributions_month', (select count(*) from public.food_distributions where status = 'completed' and distributed_at >= v_month),
       'kg_month', (select coalesce(sum(quantity - disposed_quantity), 0) from public.food_receipts
                     where unit = 'kg' and condition <> 'rejected' and received_at >= v_month),
-      'awaiting_distribution', (select count(*) from public.food_receipts where status in ('received', 'sorted') and condition <> 'rejected')));
+      'awaiting_distribution', (select count(*) from public.food_receipts where status in ('received', 'sorted') and condition <> 'rejected'),
+      'meals_saved_prev_period', (select coalesce(sum(estimated_meals), 0) from public.food_receipts
+                                   where condition <> 'rejected' and received_at >= v_prev_month and received_at < v_prev_cut),
+      'meals_distributed_prev_period', (select coalesce(sum(meals_count), 0) from public.food_distributions
+                                         where status = 'completed' and distributed_at >= v_prev_month and distributed_at < v_prev_cut),
+      -- مصادر الفائض هذا الشهر حسب نوع الجهة (بعدد الوجبات)
+      'sources_month', coalesce((
+        select jsonb_agg(jsonb_build_object('type', t.source_type, 'meals', t.meals) order by t.meals desc)
+        from (
+          select coalesce(fs.source_type, 'other') as source_type, sum(r.estimated_meals) as meals
+          from public.food_receipts r
+          left join public.food_sources fs on fs.id = r.source_id
+          where r.condition <> 'rejected' and r.received_at >= v_month
+          group by 1
+          having sum(r.estimated_meals) > 0
+        ) t), '[]'::jsonb)));
   end if;
 
   if public.has_permission('finance', 'read') then

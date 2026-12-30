@@ -45,7 +45,7 @@ export default function AlbumPage() {
           { label: album.title },
         ]}
       >
-        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-stone-600">
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-body">
           {album.event_date ? <time dateTime={album.event_date}>{formatDate(album.event_date)}</time> : null}
           {album.initiative ? (
             <span>
@@ -91,13 +91,13 @@ export default function AlbumPage() {
                       </span>
                     ) : null}
                   </button>
-                  {item.title || item.caption ? <p className="mt-2 text-[14px] leading-6 text-stone-600">{item.caption ?? item.title}</p> : null}
+                  {item.title || item.caption ? <p className="mt-2 text-[14px] leading-6 text-body">{item.caption ?? item.title}</p> : null}
                 </li>
               );
             })}
           </ul>
         )}
-        <div className="mt-12 border-t border-stone-200 pt-6">
+        <div className="mt-12 border-t border-line pt-6">
           <ShareBar title={album.title} />
         </div>
       </div>

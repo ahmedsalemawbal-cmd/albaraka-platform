@@ -35,11 +35,11 @@ export default function NewsItemPage() {
     <>
       <article className="pt-10 pb-16 sm:pt-14">
         <header className="container-site max-w-[860px]">
-          <nav aria-label="مسار التنقل" className="text-[14px] text-stone-600">
+          <nav aria-label="مسار التنقل" className="text-[14px] text-body">
             <Link to="/" className="hover:text-brand-700">
               الرئيسية
             </Link>
-            <span aria-hidden className="mx-2 text-stone-400">/</span>
+            <span aria-hidden className="mx-2 text-muted/70">/</span>
             <Link to="/news" className="hover:text-brand-700">
               الأخبار
             </Link>
@@ -47,8 +47,8 @@ export default function NewsItemPage() {
           <div className="mt-6">
             <NewsMeta item={item} />
           </div>
-          <h1 className="mt-3 text-[32px] font-bold leading-[1.45] sm:text-[44px]">{item.title}</h1>
-          {item.excerpt ? <p className="mt-4 text-[19px] leading-9 text-stone-600">{item.excerpt}</p> : null}
+          <h1 className="mt-3 text-[32px] font-extrabold leading-[1.45] sm:text-[44px]">{item.title}</h1>
+          {item.excerpt ? <p className="mt-4 text-[19px] leading-9 text-body">{item.excerpt}</p> : null}
         </header>
 
         {item.cover_path ? (
@@ -60,23 +60,23 @@ export default function NewsItemPage() {
         <div className="container-site mt-10 max-w-[860px]">
           <Markdown source={item.body} className="prose-site measure" />
           {item.initiative ? (
-            <p className="mt-8 rounded-2xl bg-leaf px-5 py-4 text-[16px] text-stone-700">
+            <p className="mt-8 rounded-2xl bg-leaf px-5 py-4 text-[16px] text-body">
               ضمن{' '}
               <Link to={`/initiatives/${item.initiative.slug}`} className="link-quiet">
                 {item.initiative.title}
               </Link>
             </p>
           ) : null}
-          <div className="mt-10 border-t border-stone-200 pt-6">
+          <div className="mt-10 border-t border-line pt-6">
             <ShareBar title={item.title} />
           </div>
         </div>
       </article>
 
       {item.related.length ? (
-        <section className="border-t border-stone-100 bg-leaf">
+        <section className="border-t border-[#edf3ef] bg-leaf">
           <div className="container-site py-14">
-            <h2 className="text-[28px] font-bold">أخبار ذات صلة</h2>
+            <h2 className="text-[28px] font-extrabold">أخبار ذات صلة</h2>
             <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {item.related.slice(0, 3).map((n) => (
                 <NewsCard key={n.id} item={n} />

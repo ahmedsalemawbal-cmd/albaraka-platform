@@ -55,7 +55,7 @@ export function Lightbox({
   return (
     <Dialog.Root open={open} onOpenChange={(value) => (!value ? onClose() : undefined)}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-stone-950/92 data-[state=open]:animate-fade-in" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-deep/95 data-[state=open]:animate-fade-in" />
         <Dialog.Content
           dir="rtl"
           className="fixed inset-0 z-50 flex flex-col outline-none"
@@ -98,7 +98,7 @@ export function Lightbox({
                   allowFullScreen
                 />
               ) : current.videoUrl ? (
-                <a href={current.videoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-stone-900">
+                <a href={current.videoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-ink">
                   <ExternalLink className="size-4" aria-hidden />
                   مشاهدة الفيديو
                 </a>

@@ -2,3 +2,46 @@
 @import "../../../packages/ui/src/styles.css";
 
 @source "../../../packages/ui/src";
+
+/* ألوان الهوية الإضافية من تصميم Claude Design (بوابة الدخول ولوحة المؤشرات) */
+@theme {
+  --color-night: #0b3d23;
+  --color-deep: #062a18;
+  --color-mint: #eef6f1;
+  --color-peach: #fdf1e2;
+  --color-copper: #b5620f;
+  --color-line: #e3ebe6;
+  --color-canvas: #f4f7f5;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-stone-800;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .pat-light {
+    background-image: url("./assets/pattern-light.svg");
+  }
+  .side-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14.5px] font-semibold text-[#cfe1d6] transition-colors hover:bg-white/[0.07] hover:text-white;
+  }
+  .side-link[aria-current="page"] {
+    @apply bg-white/10 text-white shadow-[inset_-3px_0_0_var(--color-accent-500)];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

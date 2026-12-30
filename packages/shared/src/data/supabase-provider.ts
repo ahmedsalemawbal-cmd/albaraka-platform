@@ -51,9 +51,47 @@ function toSession(raw: { user: { id: string; email?: string | null } } | null):
   return raw ? { userId: raw.user.id, email: raw.user.email ?? null } : null;
 }
 
+const REMEMBER_KEY = 'albaraka.auth.remember';
+
+function safeStore(kind: 'local' | 'session'): Storage | null {
+  try {
+    return typeof window === 'undefined' ? null : kind === 'local' ? window.localStorage : window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * تخزين جلسة الدخول حسب خيار «تذكرني»: الافتراضي localStorage (تبقى الجلسة على الجهاز)،
+ * وعند إلغائه تُحفظ في sessionStorage فتنتهي بإغلاق المتصفح.
+ */
+const authStorage = {
+  getItem(key: string): string | null {
+    return safeStore('local')?.getItem(key) ?? safeStore('session')?.getItem(key) ?? null;
+  },
+  setItem(key: string, value: string): void {
+    const remember = safeStore('local')?.getItem(REMEMBER_KEY) !== '0';
+    const [keep, drop] = remember ? [safeStore('local'), safeStore('session')] : [safeStore('session'), safeStore('local')];
+    try {
+      keep?.setItem(key, value);
+      drop?.removeItem(key);
+    } catch {
+      /* التخزين ممتلئ أو محظور: تبقى الجلسة في الذاكرة فقط */
+    }
+  },
+  removeItem(key: string): void {
+    try {
+      safeStore('local')?.removeItem(key);
+      safeStore('session')?.removeItem(key);
+    } catch {
+      /* لا شيء */
+    }
+  },
+};
+
 export function createSupabaseProvider(config: SupabaseConfig): DataProvider & { client: SupabaseClient<Database> } {
   const typed = createClient<Database>(config.url, config.anonKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' },
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storage: authStorage },
   });
   const client = typed as unknown as AnyClient;
 
@@ -67,7 +105,12 @@ export function createSupabaseProvider(config: SupabaseConfig): DataProvider & {
       const { data } = client.auth.onAuthStateChange((_event, session) => callback(toSession(session)));
       return () => data.subscription.unsubscribe();
     },
-    async signIn(email, password) {
+    async signIn(email, password, options) {
+      try {
+        safeStore('local')?.setItem(REMEMBER_KEY, options?.remember === false ? '0' : '1');
+      } catch {
+        /* لا شيء */
+      }
       const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw translateError(error);
     },

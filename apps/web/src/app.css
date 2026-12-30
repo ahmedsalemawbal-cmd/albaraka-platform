@@ -3,15 +3,23 @@
 @source "../../../packages/ui/src";
 
 /*
- * الموقع العام — نظام التصميم
- * - العناوين والأرقام: ريم كوفي (هوية تراثية سعودية هادئة)، والنصوص: IBM Plex Sans Arabic.
- * - الألوان من شعار الجمعية: أخضر النخلة للهيكل، وبرتقالي المانجو لفعل واحد فقط: «بلّغ عن فائض».
- * - الخلفية بيضاء، والأقسام البديلة بلون الورقة الخضراء الفاتحة؛ البنية بالحدود والمسافات لا بالظلال.
+ * الموقع العام — مطابق لتصميم Claude Design المعتمد
+ * - خط القاهرة (Cairo) لكل النصوص، وأوزان ثقيلة للعناوين.
+ * - أخضر النخلة الداكن للمساحات الكبيرة، وبرتقالي السنبلة لأفعال المشاركة، ونقشة إسلامية خفيفة.
  */
 @theme {
-  --font-display: "Reem Kufi", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --color-night: #0a3c22;
-  --color-leaf: #effaf3;
+  --font-display: "Cairo Variable", "Cairo", "Segoe UI", Tahoma, sans-serif;
+  --color-night: #0b3d23;
+  --color-deep: #062a18;
+  --color-leaf: #f2f8f4;
+  --color-ink: #13261b;
+  --color-body: #4a564f;
+  --color-muted: #6b766f;
+  --color-soft: #5d6862;
+  --color-line: #e3ebe6;
+  --color-mint: #eef6f1;
+  --color-peach: #fdf1e2;
+  --color-copper: #b5620f;
   --animate-slide-in-start: slide-in-start 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   @keyframes slide-in-start {
@@ -32,14 +40,15 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-white text-[17px] leading-[1.85] text-stone-800 antialiased;
-    font-feature-settings: "kern";
+    @apply bg-white text-[16.5px] leading-[1.9] text-body antialiased;
   }
   h1,
   h2,
-  h3 {
-    @apply font-display text-brand-900;
-    line-height: 1.35;
+  h3,
+  h4 {
+    @apply font-display text-night;
+    font-weight: 800;
+    line-height: 1.4;
     text-wrap: balance;
   }
   p {
@@ -67,110 +76,86 @@
 
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6;
   }
   .measure {
     max-width: 68ch;
   }
-  /* زر الفعل الأساسي في الموقع: بلّغ عن فائض */
+  .pat-light {
+    background-image: url("./assets/pattern-light.svg");
+  }
+  .pat-green {
+    background-image: url("./assets/pattern-green.svg");
+  }
   .btn-mango {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 text-[16px] font-bold text-stone-950 transition-colors hover:bg-accent-400 active:bg-accent-600;
+    @apply inline-flex h-14 items-center justify-center gap-2.5 rounded-[14px] bg-accent-500 px-7 text-[16.5px] font-extrabold text-[#1a1206] transition-colors hover:bg-accent-400;
   }
   .btn-palm {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 text-[16px] font-bold text-white transition-colors hover:bg-brand-800;
+    @apply inline-flex h-14 items-center justify-center gap-2.5 rounded-[14px] bg-brand-700 px-7 text-[16px] font-extrabold text-white transition-colors hover:bg-night;
+  }
+  .btn-night {
+    @apply inline-flex h-14 items-center justify-center gap-2.5 rounded-[14px] bg-night px-7 text-[16px] font-extrabold text-white transition-colors hover:bg-deep;
   }
   .btn-line {
-    @apply inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-brand-700/25 px-6 text-[16px] font-bold text-brand-800 transition-colors hover:border-brand-700 hover:bg-brand-50;
+    @apply inline-flex h-[50px] items-center justify-center gap-2 rounded-[14px] border-[1.5px] border-brand-700 px-6 text-[15.5px] font-extrabold text-brand-700 transition-colors hover:bg-brand-700 hover:text-white;
+  }
+  .btn-glass {
+    @apply inline-flex h-14 items-center justify-center rounded-[14px] border-[1.5px] border-white/55 px-7 text-[16.5px] font-extrabold text-white transition-colors hover:bg-white hover:text-night;
+  }
+  .btn-white {
+    @apply inline-flex h-14 items-center justify-center rounded-[14px] bg-white px-7 text-[16px] font-extrabold text-night transition-colors hover:bg-accent-400 hover:text-[#1a1206];
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full bg-peach px-3.5 py-1.5 text-[14px] leading-6 font-extrabold text-copper;
   }
   .link-quiet {
-    @apply font-semibold text-brand-700 underline decoration-brand-200 decoration-2 underline-offset-[6px] transition-colors hover:decoration-brand-600;
+    @apply inline-flex items-center gap-1.5 font-extrabold text-brand-700 transition-colors hover:text-accent-600;
   }
   .section-title {
-    @apply text-[30px] font-bold sm:text-[40px];
+    @apply text-[28px] leading-[1.4] font-extrabold sm:text-[36px] lg:text-[42px];
+  }
+  .lift {
+    @apply transition-[transform,box-shadow] duration-300;
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgb(11 61 35 / 0.14);
+  }
+  .zoom img {
+    @apply transition-transform duration-700;
+  }
+  .zoom:hover img {
+    transform: scale(1.06);
   }
   .prose-site {
-    @apply text-[17px] leading-[1.95] text-stone-700;
+    @apply text-[17px] leading-[1.95] text-body;
   }
   .prose-site h2 {
-    @apply mt-10 mb-3 font-display text-[26px] font-bold text-brand-900;
+    @apply mt-10 mb-3 text-[26px] font-extrabold text-night;
   }
   .prose-site h3 {
-    @apply mt-8 mb-2 font-display text-[21px] font-bold text-brand-900;
+    @apply mt-8 mb-2 text-[21px] font-extrabold text-night;
   }
   .prose-site p {
     @apply my-4;
   }
   .prose-site ul {
-    @apply my-4 list-disc space-y-1.5 ps-6 marker:text-brand-500;
+    @apply my-4 list-disc space-y-1.5 ps-6 marker:text-accent-500;
   }
   .prose-site ol {
     @apply my-4 list-decimal space-y-1.5 ps-6 marker:font-bold marker:text-brand-600;
   }
   .prose-site a {
-    @apply font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600;
+    @apply font-bold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-600;
   }
   .prose-site strong {
-    @apply font-bold text-stone-900;
+    @apply font-extrabold text-ink;
   }
   .prose-site blockquote {
-    @apply my-6 border-s-4 border-accent-400 ps-5 font-display text-[20px] leading-9 text-brand-900;
+    @apply my-6 rounded-2xl border-s-4 border-accent-400 bg-accent-50 px-5 py-4 text-[18px] leading-9 font-bold text-night;
   }
 }
 
-/* النقطة التي تقطع «مسار الوجبة» في الواجهة: الحركة الوحيدة غير التفاعلية في الموقع */
-@keyframes route-travel {
-  0% {
-    top: 0%;
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 1;
-  }
-}
-.route-dot {
-  top: 100%;
-  animation: route-travel 4.8s cubic-bezier(0.45, 0, 0.25, 1) 0.8s both;
-}
-/* عند وصول النقطة تضيء محطة «بيت الأسرة» */
-@keyframes route-arrive {
-  to {
-    border-color: var(--color-accent-400);
-    background-color: var(--color-accent-50);
-    color: var(--color-accent-700);
-  }
-}
-.route-arrive {
-  animation: route-arrive 0.4s ease-out 5.5s forwards;
-}
-@media (prefers-reduced-motion: reduce) {
-  .route-dot {
-    animation: none;
-  }
-  .route-arrive {
-    animation: none;
-    border-color: var(--color-accent-400);
-    background-color: var(--color-accent-50);
-    color: var(--color-accent-700);
-  }
-}
-
-/* شريط أفقي يمتد لحافة الشاشة ويبدأ محاذيًا لحافة المحتوى */
-.bleed-x {
-  padding-inline: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem));
-  scroll-padding-inline: max(1.25rem, calc((100vw - 1200px) / 2 + 1.25rem));
-}
-@media (min-width: 640px) {
-  .bleed-x {
-    padding-inline: max(2rem, calc((100vw - 1200px) / 2 + 2rem));
-    scroll-padding-inline: max(2rem, calc((100vw - 1200px) / 2 + 2rem));
-  }
-}
-
-/* شريط صور أفقي بلا شريط تمرير ظاهر */
 .no-scrollbar {
   scrollbar-width: none;
 }

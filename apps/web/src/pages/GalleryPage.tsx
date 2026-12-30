@@ -30,7 +30,7 @@ export default function GalleryPage() {
                 onClick={() => setParams(c.slug ? { category: c.slug } : {}, { replace: true })}
                 className={cn(
                   'rounded-full border px-4 py-2 text-[15px] font-semibold transition-colors',
-                  category === c.slug ? 'border-brand-700 bg-brand-700 text-white' : 'border-stone-300 text-stone-700 hover:border-brand-500',
+                  category === c.slug ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white text-ink hover:border-brand-700 hover:text-brand-700',
                 )}
               >
                 {c.name}
@@ -58,12 +58,12 @@ export default function GalleryPage() {
             {albums.map((album) => (
               <li key={album.slug} className="group relative">
                 <Img path={album.cover_path} alt="" ratio="aspect-[4/3]" className="rounded-3xl" />
-                <h2 className="mt-5 text-[21px] font-bold">
+                <h2 className="mt-5 text-[21px] font-extrabold">
                   <Link to={`/gallery/${album.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-700">
                     {album.title}
                   </Link>
                 </h2>
-                <p className="mt-1 flex flex-wrap gap-x-4 text-[14px] text-stone-500">
+                <p className="mt-1 flex flex-wrap gap-x-4 text-[14px] text-muted">
                   <span>
                     <span className="tabular-nums">{formatInteger(album.items_count)}</span> {album.items_count === 1 ? 'صورة' : 'صور'}
                   </span>

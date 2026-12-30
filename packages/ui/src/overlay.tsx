@@ -25,7 +25,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-[2px] data-[state=open]:animate-fade-in" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#062a18]/45 backdrop-blur-[2px] data-[state=open]:animate-fade-in" />
         <DialogPrimitive.Content
           dir="rtl"
           className={cn(
@@ -35,7 +35,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
         >
           <div className="flex items-start justify-between gap-4 border-b border-sand-100 px-6 py-4">
             <div>
-              <DialogPrimitive.Title className="text-lg font-bold text-stone-900">{title}</DialogPrimitive.Title>
+              <DialogPrimitive.Title className="text-lg font-extrabold text-stone-900">{title}</DialogPrimitive.Title>
               {description ? (
                 <DialogPrimitive.Description className="mt-1 text-sm text-stone-500">{description}</DialogPrimitive.Description>
               ) : (
@@ -64,7 +64,7 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-[2px] data-[state=open]:animate-fade-in" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#062a18]/45 backdrop-blur-[2px] data-[state=open]:animate-fade-in" />
         <DialogPrimitive.Content
           dir="rtl"
           className={cn(
@@ -74,7 +74,7 @@ export function Drawer({ open, onOpenChange, title, description, children, foote
         >
           <div className="flex items-start justify-between gap-4 border-b border-sand-100 px-6 py-4">
             <div>
-              <DialogPrimitive.Title className="text-lg font-bold text-stone-900">{title}</DialogPrimitive.Title>
+              <DialogPrimitive.Title className="text-lg font-extrabold text-stone-900">{title}</DialogPrimitive.Title>
               {description ? (
                 <DialogPrimitive.Description className="mt-1 text-sm text-stone-500">{description}</DialogPrimitive.Description>
               ) : (
@@ -210,7 +210,7 @@ export function Tabs({ items, defaultValue, className }: { items: TabItem[]; def
           <TabsPrimitive.Trigger
             key={item.value}
             value={item.value}
-            className="relative -mb-px flex shrink-0 items-center gap-2 border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-stone-500 transition-colors hover:text-stone-800 data-[state=active]:border-brand-700 data-[state=active]:text-brand-800"
+            className="relative -mb-px flex shrink-0 items-center gap-2 border-b-[3px] border-transparent px-4 py-2.5 text-sm font-bold text-stone-500 transition-colors hover:text-stone-800 data-[state=active]:border-accent-500 data-[state=active]:text-brand-700"
           >
             {item.label}
             {item.count != null ? (

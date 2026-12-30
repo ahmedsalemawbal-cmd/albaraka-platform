@@ -42,7 +42,7 @@ export default function NewsPage() {
               onClick={() => update({ category: c, page: 1 })}
               className={cn(
                 'rounded-full border px-4 py-2 text-[15px] font-semibold transition-colors',
-                category === c ? 'border-brand-700 bg-brand-700 text-white' : 'border-stone-300 text-stone-700 hover:border-brand-500',
+                category === c ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white text-ink hover:border-brand-700 hover:text-brand-700',
               )}
             >
               {c ? labelOf(NEWS_CATEGORY, c) : 'الكل'}
@@ -84,7 +84,7 @@ export default function NewsPage() {
                   onClick={() => update({ page: n })}
                   className={cn(
                     'size-11 rounded-xl text-[15px] font-bold tabular-nums',
-                    n === page ? 'bg-brand-700 text-white' : 'border border-stone-300 text-stone-700 hover:border-brand-500',
+                    n === page ? 'bg-brand-700 text-white' : 'border border-line bg-white text-ink hover:border-brand-700 hover:text-brand-700',
                   )}
                 >
                   {n}

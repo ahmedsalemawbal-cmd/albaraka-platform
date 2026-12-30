@@ -137,8 +137,8 @@ export default function VolunteerPage() {
                 <TextField label="العمل أو الدراسة الحالية" error={errors.occupation?.message} {...form.register('occupation')} />
               </FormSection>
 
-              <section className="space-y-8 border-t border-stone-200 pt-8">
-                <h2 className="font-display text-[22px] font-bold">كيف تحب أن تتطوع؟</h2>
+              <section className="space-y-8 border-t border-line pt-8">
+                <h2 className="text-[22px] font-extrabold">كيف تحب أن تتطوع؟</h2>
                 <Controller
                   control={form.control}
                   name="interests"
@@ -166,8 +166,8 @@ export default function VolunteerPage() {
                 <TextAreaField label="ملاحظات" rows={4} hint="أي شيء تحب أن نعرفه، مثل خبرة تطوعية سابقة." error={errors.notes?.message} {...form.register('notes')} />
               </section>
 
-              <div className="space-y-5 border-t border-stone-200 pt-8">
-                <label className="flex items-start gap-3 text-[15px] leading-7 text-stone-700">
+              <div className="space-y-5 border-t border-line pt-8">
+                <label className="flex items-start gap-3 text-[15px] leading-7 text-body">
                   <Checkbox className="mt-1.5 size-5" {...form.register('consent')} aria-invalid={errors.consent ? true : undefined} />
                   <span>أقر بصحة البيانات المدخلة، وأوافق على استخدامها في تنظيم العمل التطوعي في الجمعية والتواصل معي بشأنه فقط.</span>
                 </label>
@@ -184,7 +184,7 @@ export default function VolunteerPage() {
 
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-[28px] bg-leaf p-6 sm:p-7">
-            <h2 className="font-display text-[20px] font-bold">ماذا بعد التسجيل؟</h2>
+            <h2 className="text-[20px] font-extrabold">ماذا بعد التسجيل؟</h2>
             <ol className="mt-5 space-y-5">
               {[
                 ['مراجعة الطلب', 'يراجع مسؤول التطوع بياناتك ومجالات اهتمامك.'],
@@ -192,12 +192,12 @@ export default function VolunteerPage() {
                 ['أول فرصة تطوعية', 'تنضم لفريق ميداني، وتُسجَّل ساعاتك التطوعية في سجلك لدى الجمعية.'],
               ].map(([title, text], i) => (
                 <li key={title} className="flex gap-4">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white font-display text-[15px] font-bold text-brand-700 ring-1 ring-brand-200">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-[15px] font-bold text-brand-700 ring-1 ring-brand-200">
                     {i + 1}
                   </span>
                   <div>
                     <p className="font-bold text-brand-900">{title}</p>
-                    <p className="mt-0.5 text-[15px] leading-7 text-stone-600">{text}</p>
+                    <p className="mt-0.5 text-[15px] leading-7 text-body">{text}</p>
                   </div>
                 </li>
               ))}

@@ -389,6 +389,12 @@ test('لوحة المؤشرات تُظهر لكل دور أقسامه فقط', a
       assert(key in s, `مدير النظام يرى ${key}`);
     }
     assert(Number(s.food.meals_saved_month) > 0, 'وجبات هذا الشهر');
+    assert('meals_saved_prev_period' in s.food && 'meals_distributed_prev_period' in s.food, 'مقارنة بالفترة المقابلة');
+    const sources = s.food.sources_month as { type: string; meals: number }[];
+    assert(Array.isArray(sources) && sources.length > 0, 'مصادر الفائض هذا الشهر');
+    const sourcesTotal = sources.reduce((sum, x) => sum + Number(x.meals), 0);
+    assertEqual(sourcesTotal, Number(s.food.meals_saved_month), 'مجموع المصادر = وجبات الشهر');
+    sources.forEach((x, i) => assert(i === 0 || Number(sources[i - 1]?.meals) >= Number(x.meals), 'المصادر مرتبة تنازليًا'));
     const series = (await c.query(`select public.dashboard_series(6) as s`)).rows[0].s;
     assertEqual(series.length, 6, 'ستة أشهر');
   });

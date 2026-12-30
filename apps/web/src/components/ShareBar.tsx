@@ -19,11 +19,11 @@ export function ShareBar({ title }: { title: string }) {
   };
 
   const chip =
-    'inline-flex h-10 items-center gap-2 rounded-full border border-stone-300 px-4 text-[14px] font-semibold text-stone-700 transition-colors hover:border-brand-600 hover:text-brand-800';
+    'inline-flex h-10 items-center gap-2 rounded-full border border-[#d5e0d9] px-4 text-[14px] font-semibold text-body transition-colors hover:border-brand-600 hover:text-brand-800';
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="me-1 text-[15px] font-semibold text-stone-600">شارك الصفحة</span>
+      <span className="me-1 text-[15px] font-semibold text-body">شارك الصفحة</span>
       <a className={chip} href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">
         <MessageCircle className="size-4" aria-hidden />
         واتساب

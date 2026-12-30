@@ -49,7 +49,8 @@ export type EmailLinkType = 'invite' | 'recovery' | 'magiclink' | 'email' | 'ema
 export interface AuthApi {
   getSession(): Promise<Session | null>;
   onChange(callback: (session: Session | null) => void): () => void;
-  signIn(email: string, password: string): Promise<void>;
+  /** remember=false: تُحفظ الجلسة في sessionStorage فتنتهي بإغلاق المتصفح */
+  signIn(email: string, password: string, options?: { remember?: boolean }): Promise<void>;
   signOut(): Promise<void>;
   sendPasswordReset(email: string, redirectTo: string): Promise<void>;
   updatePassword(password: string): Promise<void>;

@@ -29,7 +29,7 @@ interface AuthValue {
   access: Access | null;
   can: (module: AppModule, action?: Action) => boolean;
   hasRole: (...roles: AppRole[]) => boolean;
-  signIn: (email: string, password: string) => Promise<void>;
+  signIn: (email: string, password: string, options?: { remember?: boolean }) => Promise<void>;
   signOut: () => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -82,8 +82,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       access,
       can: (module, action = 'read') => Boolean(access?.permissions?.[module]?.[action]),
       hasRole: (...roles) => Boolean(access?.roles.some((r) => roles.includes(r))),
-      signIn: async (email, password) => {
-        await data().auth.signIn(email, password);
+      signIn: async (email, password, options) => {
+        await data().auth.signIn(email, password, options);
         await load(await data().auth.getSession());
       },
       signOut: async () => {

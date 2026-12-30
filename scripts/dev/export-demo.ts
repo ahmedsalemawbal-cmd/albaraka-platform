@@ -55,10 +55,11 @@ try {
   }
 
   const adminDir = join(repoRoot, 'apps', 'admin', 'src', 'demo');
+  const publicStats = await as(db.pool, { role: 'anon' }, (c) => rpc(c, `select public.public_stats() as r`));
   mkdirSync(adminDir, { recursive: true });
   writeFileSync(
     join(adminDir, 'demo-data.json'),
-    JSON.stringify({ generatedAt: new Date().toISOString(), tables, users: perUser }),
+    JSON.stringify({ generatedAt: new Date().toISOString(), tables, users: perUser, publicStats }),
   );
 
   // ------------------------------------------------------------------ الموقع العام

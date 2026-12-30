@@ -6,9 +6,9 @@ export type BadgeTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 
 
 const tones: Record<BadgeTone, string> = {
   neutral: 'bg-stone-100 text-stone-700 ring-stone-200',
-  info: 'bg-sky-50 text-sky-800 ring-sky-200',
-  success: 'bg-brand-50 text-brand-800 ring-brand-200',
-  warning: 'bg-amber-50 text-amber-800 ring-amber-200',
+  info: 'bg-[#eaf0f7] text-[#2f5a85] ring-[#d3e0ee]',
+  success: 'bg-[#e7f4ec] text-brand-700 ring-[#cfe6d8]',
+  warning: 'bg-[#fdf1e2] text-[#b5620f] ring-[#f6dcb8]',
   danger: 'bg-red-50 text-red-700 ring-red-200',
   accent: 'bg-accent-50 text-accent-800 ring-accent-200',
 };
@@ -48,7 +48,7 @@ export function Badge({
 }
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-2xl border border-sand-200 bg-white shadow-soft', className)} {...props} />;
+  return <div className={cn('rounded-[22px] border border-sand-200 bg-white shadow-soft', className)} {...props} />;
 }
 
 export function CardHeader({
@@ -63,10 +63,10 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-wrap items-start justify-between gap-3 border-b border-sand-100 px-5 py-4', className)}>
+    <div className={cn('flex flex-wrap items-start justify-between gap-3 border-b border-sand-100 px-6 py-[18px]', className)}>
       <div className="min-w-0">
-        <h3 className="text-base font-bold text-stone-900">{title}</h3>
-        {description ? <p className="mt-0.5 text-sm text-stone-500">{description}</p> : null}
+        <h3 className="text-[17px] font-extrabold text-stone-900">{title}</h3>
+        {description ? <p className="mt-0.5 text-[13.5px] text-stone-500">{description}</p> : null}
       </div>
       {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
     </div>
@@ -74,11 +74,11 @@ export function CardHeader({
 }
 
 export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-5', className)} {...props} />;
+  return <div className={cn('p-6', className)} {...props} />;
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn('animate-pulse rounded-lg bg-stone-200/70', className)} aria-hidden />;
+  return <div className={cn('animate-pulse rounded-lg bg-stone-200', className)} aria-hidden />;
 }
 
 export function Spinner({ className, label = 'جاري التحميل' }: { className?: string; label?: string }) {
@@ -105,11 +105,11 @@ export function EmptyState({
 }) {
   return (
     <div className={cn('flex flex-col items-center justify-center gap-3 px-6 py-14 text-center', className)}>
-      <div className="flex size-14 items-center justify-center rounded-2xl bg-sand-100 text-sand-500">
+      <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
         {icon ?? <Inbox className="size-7" aria-hidden />}
       </div>
       <div>
-        <p className="font-bold text-stone-800">{title}</p>
+        <p className="font-extrabold text-stone-900">{title}</p>
         {description ? <p className="mt-1 max-w-md text-sm text-stone-500">{description}</p> : null}
       </div>
       {action}

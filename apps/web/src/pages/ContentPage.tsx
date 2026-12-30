@@ -16,7 +16,7 @@ function AboutNav({ current }: { current: string }) {
   if (items.length < 2) return null;
   return (
     <nav aria-label="صفحات عن الجمعية" className="lg:sticky lg:top-28">
-      <ul className="flex gap-2 overflow-x-auto lg:flex-col lg:gap-1 lg:border-s lg:border-stone-200">
+      <ul className="flex gap-2 overflow-x-auto lg:flex-col lg:gap-1 lg:border-s lg:border-line">
         {items.map((slug) => (
           <li key={slug} className="shrink-0">
             <Link
@@ -24,7 +24,7 @@ function AboutNav({ current }: { current: string }) {
               aria-current={slug === current ? 'page' : undefined}
               className={cn(
                 'block rounded-full border px-4 py-2 text-[15px] font-semibold lg:-ms-px lg:rounded-none lg:border-0 lg:border-s-2 lg:px-5',
-                slug === current ? 'border-brand-700 bg-brand-700 text-white lg:bg-transparent lg:text-brand-800' : 'border-stone-300 text-stone-600 hover:text-brand-700 lg:border-transparent',
+                slug === current ? 'border-brand-700 bg-brand-700 text-white lg:bg-transparent lg:text-brand-800' : 'border-[#d5e0d9] text-body hover:text-brand-700 lg:border-transparent',
               )}
             >
               {published.get(slug)}
@@ -32,7 +32,7 @@ function AboutNav({ current }: { current: string }) {
           </li>
         ))}
         <li className="shrink-0">
-          <Link to="/publications" className="block rounded-full border border-stone-300 px-4 py-2 text-[15px] font-semibold text-stone-600 hover:text-brand-700 lg:-ms-px lg:rounded-none lg:border-0 lg:border-s-2 lg:border-transparent lg:px-5">
+          <Link to="/publications" className="block rounded-full border border-[#d5e0d9] px-4 py-2 text-[15px] font-semibold text-body hover:text-brand-700 lg:-ms-px lg:rounded-none lg:border-0 lg:border-s-2 lg:border-transparent lg:px-5">
             الإصدارات والتقارير
           </Link>
         </li>
@@ -45,8 +45,8 @@ function AwarenessArticles() {
   const { data } = useNewsList('awareness', 1, 6);
   if (!data?.items.length) return null;
   return (
-    <section className="mt-16 border-t border-stone-200 pt-12">
-      <h2 className="text-[28px] font-bold">مقالات توعوية</h2>
+    <section className="mt-16 border-t border-line pt-12">
+      <h2 className="text-[28px] font-extrabold">مقالات توعوية</h2>
       <div className="mt-8 grid gap-10 sm:grid-cols-2">
         {data.items.map((item) => (
           <NewsCard key={item.id} item={item} />
@@ -95,7 +95,7 @@ export default function ContentPage() {
         {isAbout ? <AboutNav current={slug} /> : null}
         <div className="min-w-0">
           <Markdown source={page.body} className="prose-site measure" />
-          <p className="mt-12 text-[14px] text-stone-500">آخر تحديث: {formatDate(page.updated_at)}</p>
+          <p className="mt-12 text-[14px] text-muted">آخر تحديث: {formatDate(page.updated_at)}</p>
           {slug === 'awareness' ? <AwarenessArticles /> : null}
         </div>
       </div>

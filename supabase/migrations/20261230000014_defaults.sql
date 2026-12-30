@@ -106,7 +106,7 @@ insert into public.settings (key, value, is_public, description) values
       true, 'حسابات التواصل الاجتماعي'),
   ('site.hero', jsonb_build_object(
       'title', 'نحفظ النعمة.. ونوصلها لمستحقيها',
-      'subtitle', 'جمعية البركة لحفظ النعمة في محافظة بيش، نعمل مع المتطوعين والشركاء للحد من الهدر الغذائي.',
+      'subtitle', 'نستلم فائض الطعام من الولائم والمطاعم والمخابز، نفحصه ونغلّفه، ثم نوصله لأسر محتاجة في اليوم نفسه، بأيدي متطوعين من أبناء المحافظة.',
       'primary_cta', 'بلّغ عن فائض طعام', 'secondary_cta', 'سجّل متطوعًا'), true, 'الواجهة الرئيسية'),
   ('site.donation', jsonb_build_object('bank_name', '', 'account_name', 'جمعية البركة لحفظ النعمة', 'iban', '', 'note', ''),
       true, 'بيانات الحساب البنكي للتبرع'),

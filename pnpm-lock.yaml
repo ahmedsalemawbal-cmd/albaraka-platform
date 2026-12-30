@@ -50,7 +50,7 @@ importers:
       '@albaraka/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@fontsource/ibm-plex-sans-arabic':
+      '@fontsource-variable/cairo':
         specifier: ^5.2.6
         version: 5.3.1
       '@hookform/resolvers':
@@ -120,10 +120,7 @@ importers:
       '@albaraka/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@fontsource/ibm-plex-sans-arabic':
-        specifier: ^5.2.6
-        version: 5.3.1
-      '@fontsource/reem-kufi':
+      '@fontsource-variable/cairo':
         specifier: ^5.2.6
         version: 5.3.1
       '@hookform/resolvers':
@@ -536,11 +533,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource/ibm-plex-sans-arabic@5.3.1':
-    resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
-
-  '@fontsource/reem-kufi@5.3.1':
-    resolution: {integrity: sha512-EdXjYnlahvy2GkxdfHJneQKvXB92ecdwRyRe4u+tATKH9pZKnfmYsOKb7eQhegxoVo6Dtgc+mxP8WgQZbD/wfw==}
+  '@fontsource-variable/cairo@5.3.1':
+    resolution: {integrity: sha512-OK1b4jHy0QU2Wuf/+BvO2rMjQjU9cXiiAq1D0tYewk6IS8ryLhbZf4JO8kbOQVu1DY34TcW9M90KTHk2e1DlMA==}
 
   '@hookform/resolvers@5.9.2':
     resolution: {integrity: sha512-RtjTnZqsC38s4NKp2XO3fD8IA5uyN4tB7McQ5C6uiMPcV+WWO8F+wVa3e+BXUpH2ScgxghAlwFRMVqjT9WChAQ==}
@@ -3181,9 +3175,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
-
-  '@fontsource/reem-kufi@5.3.1': {}
+  '@fontsource-variable/cairo@5.3.1': {}
 
   '@hookform/resolvers@5.9.2(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@3.25.76)':
     dependencies:

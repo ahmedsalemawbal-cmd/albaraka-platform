@@ -57,6 +57,8 @@ export interface PublicInitiative {
   location: string | null;
   target_meals: number | null;
   is_featured: boolean;
+  /** الوجبات المحفوظة ضمن المبادرة (من سجلات الاستلام) */
+  meals_saved?: number;
 }
 
 export interface PublicInitiativeDetail extends PublicInitiative {

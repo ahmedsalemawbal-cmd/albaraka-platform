@@ -3,7 +3,7 @@
  * يُستورد هذا الملف بعد @import "tailwindcss" في كل تطبيق.
  */
 @theme {
-  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-sans: "Cairo Variable", "Cairo", "Segoe UI", Tahoma, system-ui, sans-serif;
 
   --color-brand-50: #effaf3;
   --color-brand-100: #d9f2e2;
@@ -28,15 +28,28 @@
   --color-accent-800: #874519;
   --color-accent-900: #6e3a18;
 
-  --color-sand-50: #fdfbf6;
-  --color-sand-100: #f8f4ea;
-  --color-sand-200: #f0e9d8;
-  --color-sand-300: #e6dcc3;
-  --color-sand-400: #d3c39f;
-  --color-sand-500: #b9a57b;
+  /* محايدات مائلة للأخضر (من تصميم Claude Design) بدل الرمادي الدافئ */
+  --color-sand-50: #f4f7f5;
+  --color-sand-100: #eef3ef;
+  --color-sand-200: #e3ebe6;
+  --color-sand-300: #d3ded7;
+  --color-sand-400: #b4c6bb;
+  --color-sand-500: #8fb5a0;
 
-  --shadow-soft: 0 1px 2px rgb(16 92 51 / 0.04), 0 4px 16px rgb(16 92 51 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(16 92 51 / 0.05), 0 12px 32px rgb(16 92 51 / 0.1);
+  --color-stone-50: #f7faf8;
+  --color-stone-100: #eef3ef;
+  --color-stone-200: #e3ebe6;
+  --color-stone-300: #d3ded7;
+  --color-stone-400: #8a968f;
+  --color-stone-500: #6b766f;
+  --color-stone-600: #5d6862;
+  --color-stone-700: #3f4b44;
+  --color-stone-800: #1f3127;
+  --color-stone-900: #13261b;
+  --color-stone-950: #0a1a11;
+
+  --shadow-soft: 0 1px 2px rgb(11 61 35 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(11 61 35 / 0.05), 0 18px 40px rgb(11 61 35 / 0.12);
 
   --animate-fade-in: fade-in 0.18s ease-out;
   --animate-slide-in-end: slide-in-end 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
