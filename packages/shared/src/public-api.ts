@@ -29,7 +29,10 @@ export interface PublicSettings {
 
 export interface PublicSite {
   settings: PublicSettings;
+  /** الصفحات المنشورة المختارة للظهور في القائمة الرئيسية */
   menu_pages: { slug: string; title: string }[];
+  /** كل الصفحات المنشورة */
+  pages: { slug: string; title: string }[];
 }
 
 export interface PublicStats {

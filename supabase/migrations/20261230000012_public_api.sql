@@ -202,6 +202,11 @@ as $$
     'menu_pages', coalesce((
       select jsonb_agg(jsonb_build_object('slug', p.slug, 'title', p.title) order by p.sort_order, p.title)
       from public.pages p where p.is_published and p.show_in_menu
+    ), '[]'::jsonb),
+    -- كل الصفحات المنشورة (ليعرف الموقع ما يظهر في القوائم الفرعية دون طلبات إضافية)
+    'pages', coalesce((
+      select jsonb_agg(jsonb_build_object('slug', p.slug, 'title', p.title) order by p.sort_order, p.title)
+      from public.pages p where p.is_published
     ), '[]'::jsonb)
   );
 $$;
@@ -234,7 +239,8 @@ as $$
       ) n
     ), '[]'::jsonb),
     'partners', coalesce((
-      select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'logo_path', p.logo_path, 'website', p.website)
+      select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'logo_path', p.logo_path, 'website', p.website,
+                                          'partner_type', p.partner_type)
                        order by p.sort_order, p.name)
       from public.partners p where p.is_public and p.status = 'active'
     ), '[]'::jsonb),
@@ -284,8 +290,13 @@ as $$
       'meals_distributed', coalesce((select sum(d.meals_count) from public.food_distributions d
                                       where d.initiative_id = i.id and d.status = 'completed'), 0),
       'albums', coalesce((
-        select jsonb_agg(jsonb_build_object('slug', a.slug, 'title', a.title, 'cover_path', a.cover_path,
-                                            'event_date', a.event_date) order by a.event_date desc nulls last)
+        select jsonb_agg(jsonb_build_object(
+                 'slug', a.slug, 'title', a.title, 'event_date', a.event_date,
+                 'cover_path', coalesce(a.cover_path, (
+                   select mi.storage_path from public.media_items mi
+                   where mi.album_id = a.id and mi.is_public and mi.media_type = 'image'
+                   order by mi.sort_order, mi.created_at limit 1)))
+               order by a.event_date desc nulls last)
         from public.media_albums a where a.initiative_id = i.id and a.is_public
       ), '[]'::jsonb),
       'news', coalesce((

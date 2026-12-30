@@ -95,7 +95,7 @@ insert into public.settings (key, value, is_public, description) values
       'short_name', 'جمعية البركة',
       'tagline', 'نحفظ النعمة.. ونوصلها لمستحقيها',
       'description', 'جمعية أهلية في محافظة بيش، تعمل مع المتطوعين والشركاء للحد من الهدر الغذائي وإيصال الفائض لمستحقيه.',
-      'license_no', '',
+      'license_no', '1000784600',
       'city', 'محافظة بيش',
       'region', 'منطقة جازان'), true, 'هوية الجمعية في الموقع'),
   ('site.contact', jsonb_build_object(
@@ -107,7 +107,7 @@ insert into public.settings (key, value, is_public, description) values
   ('site.hero', jsonb_build_object(
       'title', 'نحفظ النعمة.. ونوصلها لمستحقيها',
       'subtitle', 'جمعية البركة لحفظ النعمة في محافظة بيش، نعمل مع المتطوعين والشركاء للحد من الهدر الغذائي.',
-      'primary_cta', 'تعرّف على مبادراتنا', 'secondary_cta', 'كن شريكًا'), true, 'الواجهة الرئيسية'),
+      'primary_cta', 'بلّغ عن فائض طعام', 'secondary_cta', 'سجّل متطوعًا'), true, 'الواجهة الرئيسية'),
   ('site.donation', jsonb_build_object('bank_name', '', 'account_name', 'جمعية البركة لحفظ النعمة', 'iban', '', 'note', ''),
       true, 'بيانات الحساب البنكي للتبرع'),
   ('site.stats_baseline', jsonb_build_object('meals_saved', 0, 'families', 0, 'volunteers', 0, 'partners', 0, 'kg_saved', 0),

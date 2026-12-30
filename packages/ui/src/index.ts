@@ -29,4 +29,5 @@ export {
   type TabItem,
 } from './overlay';
 export { Pagination, Table, TBody, Td, Th, THead, Tr } from './table';
+export { Markdown } from './markdown';
 export { Toaster, toast } from 'sonner';

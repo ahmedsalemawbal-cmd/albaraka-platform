@@ -34,8 +34,8 @@ const GROUPS: Group[] = [
     fields: [
       { key: 'title', label: 'العنوان الرئيسي' },
       { key: 'subtitle', label: 'النص التعريفي', type: 'textarea' },
-      { key: 'primary_cta', label: 'نص الزر الأساسي' },
-      { key: 'secondary_cta', label: 'نص الزر الثانوي' },
+      { key: 'primary_cta', label: 'نص الزر الأساسي', hint: 'يفتح واتساب الجمعية برسالة بلاغ فائض جاهزة، أو صفحة التواصل إن لم يُضبط رقم واتساب.' },
+      { key: 'secondary_cta', label: 'نص الزر الثانوي', hint: 'يفتح نموذج تسجيل المتطوعين.' },
     ],
   },
   {
@@ -45,7 +45,7 @@ const GROUPS: Group[] = [
     isPublic: true,
     fields: [
       { key: 'phone', label: 'الهاتف', type: 'ltr' },
-      { key: 'whatsapp', label: 'واتساب (بالصيغة الدولية 9665...)', type: 'ltr' },
+      { key: 'whatsapp', label: 'واتساب (بالصيغة الدولية 9665...)', type: 'ltr', hint: 'يُستخدم لزر «بلّغ عن فائض» في الموقع.' },
       { key: 'email', label: 'البريد الإلكتروني', type: 'ltr' },
       { key: 'working_hours', label: 'أوقات العمل' },
       { key: 'address', label: 'العنوان' },

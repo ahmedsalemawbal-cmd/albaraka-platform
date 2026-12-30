@@ -1,5 +1,5 @@
 import { formatDateTime } from '@albaraka/shared';
-import { Button, Card, CardBody, ConfirmDialog, EmptyState, ErrorState, KeyValue, Skeleton, Tabs, toast, type TabItem } from '@albaraka/ui';
+import { Button, Card, CardBody, ConfirmDialog, EmptyState, ErrorState, KeyValue, Markdown, Skeleton, Tabs, toast, type TabItem } from '@albaraka/ui';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowRight, Pencil, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -7,7 +7,6 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useAuth } from '@/auth/AuthContext';
 import { AttachmentsPanel } from '@/components/AttachmentsPanel';
 import { AuditTrail } from '@/components/AuditTrail';
-import { Markdown } from '@/components/Markdown';
 import { PageHeader } from '@/components/PageHeader';
 import { SmartImage } from '@/components/SmartImage';
 import { StatusBadge } from '@/components/StatusBadge';
