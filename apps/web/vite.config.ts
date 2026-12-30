@@ -4,7 +4,15 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      // نسخ العرض التجريبي لا تُفهرس في محركات البحث حتى لا تُخلط بالموقع الرسمي
+      name: 'demo-noindex',
+      transformIndexHtml: (html) => (mode === 'demo' ? html.replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n  </head>') : html),
+    },
+  ],
   base: mode === 'demo' ? './' : '/',
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
